@@ -1,0 +1,28 @@
+# Node/JS
+node_modules/
+dist/
+.parcel-cache/
+.vite/
+
+# Builds/containers
+.docker/
+.cache/
+
+# Env/config
+.env
+.env.*
+
+# Runtime data
+data/uploads/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
+
+# Archives
+*.tar.gz
+*.zip
+

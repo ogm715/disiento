@@ -1,0 +1,26 @@
+{ 
+  # Email para notificaciones de Let's Encrypt (cámbialo por el tuyo)
+  email you@example.com
+}
+
+# Sitio principal (dominio real + www)
+disiento.com, www.disiento.com {
+  encode gzip
+  # Force HTTPS is automatic with Caddy once DNS points correctly
+
+  # Route API and uploads to backend container
+  @api path /api/* /uploads/*
+  handle @api {
+    reverse_proxy api:4000
+  }
+
+  # Everything else goes to the frontend (Nginx) container
+  handle {
+    reverse_proxy web:80
+  }
+
+  log {
+    output stdout
+    format console
+  }
+}
